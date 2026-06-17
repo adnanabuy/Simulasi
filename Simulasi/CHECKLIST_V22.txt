@@ -1,0 +1,16 @@
+V22 Checklist
+
+Before run
+[ ] kyber_ofdm_session_v22_oqs.json exists
+[ ] File Source uses a real payload file
+[ ] File Source Repeat = No
+[ ] TX uses Repack Bits 8->1 before frame_builder_v22
+[ ] frame_builder_v22 inserted before crc8_append_v19
+[ ] RX uses frame_parser_v22 after CRC-gated payload output
+[ ] RX uses Repack Bits 1->8 before File Sink
+[ ] Channel is ideal for first test
+
+After run
+[ ] payload_rx_output_v22.bin exists
+[ ] compare_payloads_v22.py reports match
+[ ] subcarrier original/scrambled/restored still look correct

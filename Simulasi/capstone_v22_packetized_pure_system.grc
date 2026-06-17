@@ -1,0 +1,1566 @@
+options:
+  parameters:
+    author: OpenAI
+    catch_exceptions: 'True'
+    category: ''
+    cmake_opt: ''
+    comment: 'V22 packetized pure-system scaffold from V21: adds packetized framing
+      design notes and helper scripts for sync header, payload length, and CRC-gated
+      payload reconstruction.'
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: capstone_v22_packetized_pure_system
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Capstone V22 Packetized Pure System
+    window_size: (1600,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: cp_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '16'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [832, 16.0]
+    rotation: 0
+    state: enabled
+- name: crc_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '8'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [304, 64.0]
+    rotation: 0
+    state: enabled
+- name: data_carriers
+  id: variable
+  parameters:
+    comment: ''
+    value: '[-26,-25,-24,-23,-22,-20,-19,-18,-17,-16,-15,-14,-13,-12,-11,-10,-9,-8,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2256, 16.0]
+    rotation: 0
+    state: enabled
+- name: epsilon
+  id: variable
+  parameters:
+    comment: ''
+    value: '1.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1776, 16.0]
+    rotation: 0
+    state: enabled
+- name: fft_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '64'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [672, 16.0]
+    rotation: 0
+    state: enabled
+- name: frame_sync_word
+  id: variable
+  parameters:
+    comment: ''
+    value: '43605'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 200.0]
+    rotation: 0
+    state: enabled
+- name: frequency_offset
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1616, 16.0]
+    rotation: 0
+    state: enabled
+- name: header_bits
+  id: variable
+  parameters:
+    comment: ''
+    value: '32'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [168, 152.0]
+    rotation: 0
+    state: enabled
+- name: input_payload_file
+  id: variable
+  parameters:
+    comment: ''
+    value: '''payload_samples/sample_text_payload.txt'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 140.0]
+    rotation: 0
+    state: enabled
+- name: n_subcarriers
+  id: variable
+  parameters:
+    comment: ''
+    value: '48'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [496, 16.0]
+    rotation: 0
+    state: enabled
+- name: noise_seed
+  id: variable
+  parameters:
+    comment: ''
+    value: '12345'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1936, 16.0]
+    rotation: 0
+    state: enabled
+- name: noise_voltage
+  id: variable
+  parameters:
+    comment: ''
+    value: '0.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1456, 16.0]
+    rotation: 0
+    state: enabled
+- name: output_payload_file
+  id: variable
+  parameters:
+    comment: ''
+    value: '''payload_rx_output_v22.bin'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 170.0]
+    rotation: 0
+    state: enabled
+- name: payload_len
+  id: variable
+  parameters:
+    comment: ''
+    value: '16'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [176, 64.0]
+    rotation: 0
+    state: enabled
+- name: payload_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '4096'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [688, 64.0]
+    rotation: 0
+    state: enabled
+- name: polar_n
+  id: variable
+  parameters:
+    comment: ''
+    value: '32'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [432, 64.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: subcarrier_rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [992, 16.0]
+    rotation: 0
+    state: enabled
+- name: session_json
+  id: variable
+  parameters:
+    comment: ''
+    value: '''kyber_ofdm_session_v22_oqs.json'''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [240, 16.0]
+    rotation: 0
+    state: enabled
+- name: subcarrier_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: int(payload_rate*tx_bits/payload_len)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [848, 64.0]
+    rotation: 0
+    state: enabled
+- name: taps
+  id: variable
+  parameters:
+    comment: ''
+    value: '[(1+0j)]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2096, 16.0]
+    rotation: 0
+    state: enabled
+- name: tx_bits
+  id: variable
+  parameters:
+    comment: ''
+    value: '48'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [560, 64.0]
+    rotation: 0
+    state: enabled
+- name: waveform_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '8000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1152, 16.0]
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_real_original
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1232, 480.0]
+    rotation: 0
+    state: enabled
+- name: blocks_complex_to_real_restored
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1256, 728.0]
+    rotation: 180
+    state: enabled
+- name: blocks_complex_to_real_scrambled
+  id: blocks_complex_to_real
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1360, 512.0]
+    rotation: 0
+    state: enabled
+- name: blocks_file_sink_payload_rx
+  id: blocks_file_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    append: 'False'
+    comment: recovered payload output
+    file: output_payload_file
+    type: byte
+    unbuffered: 'False'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [304, 912.0]
+    rotation: 180
+    state: enabled
+- name: blocks_file_source_payload
+  id: blocks_file_source
+  parameters:
+    affinity: ''
+    alias: ''
+    begin_tag: pmt.PMT_NIL
+    comment: pure-system payload file source
+    file: input_payload_file
+    length: '0'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    offset: '0'
+    repeat: 'False'
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [0, 408.0]
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_vector_payload
+  id: blocks_stream_to_vector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: payload_len
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [440, 424.0]
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_vector_rxwave
+  id: blocks_stream_to_vector
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: (fft_len+cp_len)
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1808, 808.0]
+    rotation: 180
+    state: enabled
+- name: blocks_throttle_payload_bytes
+  id: blocks_throttle2
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: pace payload bytes for simulation GUI
+    ignoretag: 'False'
+    limit: auto
+    maximum: '0.1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samples_per_second: samp_rate
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [192, 376.0]
+    rotation: 0
+    state: enabled
+- name: blocks_vector_to_stream_original
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: n_subcarriers
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1080, 448.0]
+    rotation: 0
+    state: enabled
+- name: blocks_vector_to_stream_payload_rx
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: flatten recovered payload bits
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: payload_len
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [624, 928.0]
+    rotation: 180
+    state: enabled
+- name: blocks_vector_to_stream_restored
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: n_subcarriers
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1240, 792.0]
+    rotation: 180
+    state: enabled
+- name: blocks_vector_to_stream_scrambled
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: n_subcarriers
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1248, 392.0]
+    rotation: 0
+    state: enabled
+- name: blocks_vector_to_stream_txwave
+  id: blocks_vector_to_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_items: (fft_len+cp_len)
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1696, 304.0]
+    rotation: 0
+    state: enabled
+- name: channels_channel_model_0
+  id: channels_channel_model
+  parameters:
+    affinity: ''
+    alias: ''
+    block_tags: 'False'
+    comment: ''
+    epsilon: epsilon
+    freq_offset: '0.0'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    noise_voltage: noise_voltage
+    seed: '0'
+    taps: taps
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1896.0, 528]
+    rotation: 270
+    state: enabled
+- name: epy_add_cp_v18
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, fft_len=64, cp_len=16):\n        self.fft_len = int(fft_len)\n\
+      \        self.cp_len = int(cp_len)\n        self.out_len = self.fft_len + self.cp_len\n\
+      \        gr.sync_block.__init__(\n            self,\n            name='add_cp_v18',\n\
+      \            in_sig=[(np.complex64, self.fft_len)],\n            out_sig=[(np.complex64,\
+      \ self.out_len)],\n        )\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0]\n        y = output_items[0]\n        y[:, :self.cp_len]\
+      \ = x[:, -self.cp_len:]\n        y[:, self.cp_len:] = x\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    cp_len: cp_len
+    fft_len: fft_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('add_cp_v18', 'blk', [('fft_len', '64'), ('cp_len', '16')], [('0',
+      'complex', 64)], [('0', 'complex', 80)], '', ['cp_len', 'fft_len'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1536, 256.0]
+    rotation: 0
+    state: enabled
+- name: epy_bits_to_bpsk_v19
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\nclass blk(gr.sync_block):\n\
+      \    def __init__(self,tx_bits=48):\n        self.tx_bits=int(tx_bits)\n   \
+      \     gr.sync_block.__init__(self,name='bits_to_bpsk_v19',in_sig=[(np.uint8,self.tx_bits)],out_sig=[(np.complex64,self.tx_bits)])\n\
+      \    def work(self,input_items,output_items):\n        x=input_items[0].astype(np.uint8)&1;\
+      \ y=output_items[0]\n        y[:]=(1.0-2.0*x).astype(np.float32)+0j\n      \
+      \  return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tx_bits: tx_bits
+  states:
+    _io_cache: ('bits_to_bpsk_v19', 'blk', [('tx_bits', '48')], [('0', 'byte', 48)],
+      [('0', 'complex', 48)], '', ['tx_bits'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [952, 392.0]
+    rotation: 0
+    state: enabled
+- name: epy_bits_to_bytes_v21
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.decim_block):\n\
+      \    def __init__(self):\n        gr.decim_block.__init__(self, name='bits_to_bytes_v21',\
+      \ in_sig=[np.uint8], out_sig=[np.uint8], decim=8)\n    def work(self, input_items,\
+      \ output_items):\n        x = input_items[0].astype(np.uint8) & 1\n        y\
+      \ = output_items[0]\n        nbytes = min(len(y), len(x)//8)\n        if nbytes\
+      \ <= 0:\n            return 0\n        bits = x[:8*nbytes].reshape(nbytes, 8)\n\
+      \        vals = np.packbits(bits, axis=1, bitorder='big').reshape(-1).astype(np.uint8)\n\
+      \        y[:nbytes] = vals\n        return nbytes\n"
+    affinity: ''
+    alias: ''
+    comment: pack recovered scalar bits to bytes
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('bits_to_bytes_v21', 'blk', [], [('0', 'byte', 1)], [('0', 'byte',
+      1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [472, 856.0]
+    rotation: 180
+    state: enabled
+- name: epy_bpsk_hard_bits_v19
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\nclass blk(gr.sync_block):\n\
+      \    def __init__(self,tx_bits=48):\n        self.tx_bits=int(tx_bits)\n   \
+      \     gr.sync_block.__init__(self,name='bpsk_hard_bits_v19',in_sig=[(np.complex64,self.tx_bits)],out_sig=[(np.uint8,self.tx_bits)])\n\
+      \    def work(self,input_items,output_items):\n        x=input_items[0]; y=output_items[0]\n\
+      \        y[:]=(np.real(x)<0).astype(np.uint8)\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    tx_bits: tx_bits
+  states:
+    _io_cache: ('bpsk_hard_bits_v19', 'blk', [('tx_bits', '48')], [('0', 'complex',
+      48)], [('0', 'byte', 48)], '', ['tx_bits'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1112, 864.0]
+    rotation: 180
+    state: enabled
+- name: epy_bytes_to_bits_v21
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.interp_block):\n\
+      \    def __init__(self):\n        gr.interp_block.__init__(self, name='bytes_to_bits_v21',\
+      \ in_sig=[np.uint8], out_sig=[np.uint8], interp=8)\n    def work(self, input_items,\
+      \ output_items):\n        x = input_items[0].astype(np.uint8)\n        y = output_items[0]\n\
+      \        n = len(x)\n        if len(y) < 8*n:\n            n = len(y)//8\n \
+      \           x = x[:n]\n        bits = ((x[:, None] >> np.arange(7,-1,-1,dtype=np.uint8))\
+      \ & 1).astype(np.uint8).reshape(-1)\n        y[:len(bits)] = bits\n        return\
+      \ len(bits)\n"
+    affinity: ''
+    alias: ''
+    comment: convert payload bytes to scalar bits
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('bytes_to_bits_v21', 'blk', [], [('0', 'byte', 1)], [('0', 'byte',
+      1)], '', [])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [376, 360.0]
+    rotation: 0
+    state: enabled
+- name: epy_crc8_append_v19
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\ndef crc8_from_bits(bits):\n\
+      \    crc=0\n    byte=0; count=0\n    for b in bits:\n        byte=((byte<<1)|int(b))\
+      \ & 0xFF\n        count+=1\n        if count==8:\n            crc ^= byte\n\
+      \            for _ in range(8):\n                if crc & 0x80:\n          \
+      \          crc=((crc<<1)^0x07) & 0xFF\n                else:\n             \
+      \       crc=(crc<<1) & 0xFF\n            byte=0; count=0\n    if count:\n  \
+      \      byte=(byte << (8-count)) & 0xFF\n        crc ^= byte\n        for _ in\
+      \ range(8):\n            if crc & 0x80:\n                crc=((crc<<1)^0x07)\
+      \ & 0xFF\n            else:\n                crc=(crc<<1) & 0xFF\n    return\
+      \ crc\n\nclass blk(gr.sync_block):\n    def __init__(self,payload_len=16,crc_len=8):\n\
+      \        self.payload_len=int(payload_len); self.crc_len=int(crc_len)\n    \
+      \    gr.sync_block.__init__(self,name='crc8_append_v19',in_sig=[(np.uint8,self.payload_len)],out_sig=[(np.uint8,self.payload_len+self.crc_len)])\n\
+      \    def work(self,input_items,output_items):\n        x=input_items[0].astype(np.uint8)\
+      \ & 1; y=output_items[0]\n        for i,row in enumerate(x):\n            crc=crc8_from_bits(row.tolist())\n\
+      \            crc_bits=np.array([(crc>>(7-k)) & 1 for k in range(8)],dtype=np.uint8)\n\
+      \            y[i,:self.payload_len]=row\n            y[i,self.payload_len:]=crc_bits\n\
+      \        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    crc_len: crc_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    payload_len: payload_len
+  states:
+    _io_cache: ('crc8_append_v19', 'blk', [('payload_len', '16'), ('crc_len', '8')],
+      [('0', 'byte', 16)], [('0', 'byte', 24)], '', ['crc_len', 'payload_len'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [600, 328.0]
+    rotation: 0
+    state: enabled
+- name: epy_crc8_check_v19
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\ndef crc8_from_bits(bits):\n\
+      \    crc = 0\n    byte = 0\n    count = 0\n    for b in bits:\n        byte\
+      \ = ((byte << 1) | int(b)) & 0xFF\n        count += 1\n        if count == 8:\n\
+      \            crc ^= byte\n            for _ in range(8):\n                if\
+      \ crc & 0x80:\n                    crc = ((crc << 1) ^ 0x07) & 0xFF\n      \
+      \          else:\n                    crc = (crc << 1) & 0xFF\n            byte\
+      \ = 0\n            count = 0\n    if count:\n        byte = (byte << (8 - count))\
+      \ & 0xFF\n        crc ^= byte\n        for _ in range(8):\n            if crc\
+      \ & 0x80:\n                crc = ((crc << 1) ^ 0x07) & 0xFF\n            else:\n\
+      \                crc = (crc << 1) & 0xFF\n    return crc\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, payload_len=16, crc_len=8):\n        self.payload_len\
+      \ = int(payload_len)\n        self.crc_len = int(crc_len)\n        gr.sync_block.__init__(\n\
+      \            self,\n            name='crc8_check_v19_1',\n            in_sig=[(np.uint8,\
+      \ self.payload_len + self.crc_len)],\n            out_sig=[(np.uint8, self.payload_len),\
+      \ np.float32],\n        )\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0].astype(np.uint8) & 1\n        y = output_items[0]\n\
+      \        z = output_items[1]\n        n = min(len(x), len(y), len(z))\n    \
+      \    for i in range(n):\n            row = x[i]\n            payload = row[:self.payload_len]\n\
+      \            crc_bits = row[self.payload_len:self.payload_len + self.crc_len]\n\
+      \            crc_rx = 0\n            for b in crc_bits:\n                crc_rx\
+      \ = ((crc_rx << 1) | int(b)) & 0xFF\n            crc_calc = crc8_from_bits(payload.tolist())\n\
+      \            y[i, :] = payload\n            z[i] = 1.0 if crc_calc == crc_rx\
+      \ else 0.0\n        return n\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    crc_len: crc_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    payload_len: payload_len
+  states:
+    _io_cache: ('crc8_check_v19_1', 'blk', [('payload_len', '16'), ('crc_len', '8')],
+      [('0', 'byte', 24)], [('0', 'byte', 16), ('1', 'float', 1)], '', ['crc_len',
+      'payload_len'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [768, 800.0]
+    rotation: 180
+    state: enabled
+- name: epy_fft64_v18
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, fft_len=64):\n        self.fft_len = int(fft_len)\n\
+      \        gr.sync_block.__init__(\n            self,\n            name='fft64_v18',\n\
+      \            in_sig=[(np.complex64, self.fft_len)],\n            out_sig=[(np.complex64,\
+      \ self.fft_len)],\n        )\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0]\n        y = output_items[0]\n        y[:] = np.fft.fft(x,\
+      \ axis=1).astype(np.complex64)\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_len: fft_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('fft64_v18', 'blk', [('fft_len', '64')], [('0', 'complex', 64)], [('0',
+      'complex', 64)], '', ['fft_len'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1592, 944.0]
+    rotation: 180
+    state: enabled
+- name: epy_ifft64_v18
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, fft_len=64):\n        self.fft_len = int(fft_len)\n\
+      \        gr.sync_block.__init__(\n            self,\n            name='ifft64_v18',\n\
+      \            in_sig=[(np.complex64, self.fft_len)],\n            out_sig=[(np.complex64,\
+      \ self.fft_len)],\n        )\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0]\n        y = output_items[0]\n        y[:] = np.fft.ifft(x,\
+      \ axis=1).astype(np.complex64)\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    fft_len: fft_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('ifft64_v18', 'blk', [('fft_len', '64')], [('0', 'complex', 64)],
+      [('0', 'complex', 64)], '', ['fft_len'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1424, 320.0]
+    rotation: 0
+    state: enabled
+- name: epy_ofdm_carrier_allocator_v18
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, fft_len=64, data_carriers='[-26,-25,-24,-23,-22,-20,-19,-18,-17,-16,-15,-14,-13,-12,-11,-10,-9,-8,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26]'):\n\
+      \        self.fft_len = int(fft_len)\n        if isinstance(data_carriers, str):\n\
+      \            self.data_carriers = list(eval(data_carriers, {}, {}))\n      \
+      \  else:\n            self.data_carriers = list(data_carriers)\n        self.n_subcarriers\
+      \ = len(self.data_carriers)\n        self.bin_idx = [c if c >= 0 else self.fft_len\
+      \ + c for c in self.data_carriers]\n        gr.sync_block.__init__(\n      \
+      \      self,\n            name='ofdm_carrier_allocator_v18',\n            in_sig=[(np.complex64,\
+      \ self.n_subcarriers)],\n            out_sig=[(np.complex64, self.fft_len)],\n\
+      \        )\n\n    def work(self, input_items, output_items):\n        x = input_items[0]\n\
+      \        y = output_items[0]\n        y[:] = 0\n        y[:, self.bin_idx] =\
+      \ x\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    data_carriers: data_carriers
+    fft_len: fft_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('ofdm_carrier_allocator_v18', 'blk', [('fft_len', '64'), ('data_carriers',
+      "'[-26,-25,-24,-23,-22,-20,-19,-18,-17,-16,-15,-14,-13,-12,-11,-10,-9,-8,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26]'")],
+      [('0', 'complex', 48)], [('0', 'complex', 64)], '', ['data_carriers', 'fft_len'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1240, 256.0]
+    rotation: 0
+    state: enabled
+- name: epy_ofdm_data_extractor_v18
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, fft_len=64, data_carriers='[-26,-25,-24,-23,-22,-20,-19,-18,-17,-16,-15,-14,-13,-12,-11,-10,-9,-8,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26]'):\n\
+      \        self.fft_len = int(fft_len)\n        if isinstance(data_carriers, str):\n\
+      \            self.data_carriers = list(eval(data_carriers, {}, {}))\n      \
+      \  else:\n            self.data_carriers = list(data_carriers)\n        self.n_subcarriers\
+      \ = len(self.data_carriers)\n        self.bin_idx = [c if c >= 0 else self.fft_len\
+      \ + c for c in self.data_carriers]\n        gr.sync_block.__init__(\n      \
+      \      self,\n            name='ofdm_data_extractor_v18',\n            in_sig=[(np.complex64,\
+      \ self.fft_len)],\n            out_sig=[(np.complex64, self.n_subcarriers)],\n\
+      \        )\n\n    def work(self, input_items, output_items):\n        x = input_items[0]\n\
+      \        y = output_items[0]\n        y[:] = x[:, self.bin_idx]\n        return\
+      \ len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    data_carriers: data_carriers
+    fft_len: fft_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('ofdm_data_extractor_v18', 'blk', [('fft_len', '64'), ('data_carriers',
+      "'[-26,-25,-24,-23,-22,-20,-19,-18,-17,-16,-15,-14,-13,-12,-11,-10,-9,-8,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26]'")],
+      [('0', 'complex', 64)], [('0', 'complex', 48)], '', ['data_carriers', 'fft_len'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1408, 848.0]
+    rotation: 180
+    state: enabled
+- name: epy_oqs_v18_descrambler
+  id: epy_block
+  parameters:
+    _source_code: "import json\nimport os\nimport numpy as np\nfrom gnuradio import\
+      \ gr\n\nclass blk(gr.sync_block):\n    def __init__(self, n_subcarriers=48,\
+      \ session_json='kyber_ofdm_session_v20_oqs.json'):\n        self.n_subcarriers\
+      \ = int(n_subcarriers)\n        self.session_json = str(session_json)\n    \
+      \    self.inv_perm = np.arange(self.n_subcarriers, dtype=np.int32)\n       \
+      \ self._load_session()\n        gr.sync_block.__init__(\n            self,\n\
+      \            name='oqs_v18_descrambler',\n            in_sig=[(np.complex64,\
+      \ self.n_subcarriers)],\n            out_sig=[(np.complex64, self.n_subcarriers)],\n\
+      \        )\n\n    def _load_session(self):\n        if not os.path.exists(self.session_json):\n\
+      \            return\n        with open(self.session_json, 'r', encoding='utf-8')\
+      \ as f:\n            data = json.load(f)\n        if data.get('kem_mode') !=\
+      \ 'liboqs':\n            raise RuntimeError('session_json bukan hasil OQS nyata')\n\
+      \        inv_perm = data.get('inv_perm')\n        if inv_perm is None:\n   \
+      \         perm = data.get('perm')\n            if perm is None:\n          \
+      \      return\n            inv_perm = np.argsort(np.array(perm, dtype=np.int32)).tolist()\n\
+      \        inv_perm = np.array(inv_perm, dtype=np.int32)\n        if len(inv_perm)\
+      \ != self.n_subcarriers:\n            raise RuntimeError('inv_perm length mismatch:\
+      \ expected %d got %d' % (self.n_subcarriers, len(inv_perm)))\n        self.inv_perm\
+      \ = inv_perm\n\n    def work(self, input_items, output_items):\n        x =\
+      \ input_items[0]\n        y = output_items[0]\n        y[:] = x[:, self.inv_perm]\n\
+      \        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    n_subcarriers: n_subcarriers
+    session_json: session_json
+  states:
+    _io_cache: ('oqs_v18_descrambler', 'blk', [('n_subcarriers', '48'), ('session_json',
+      "'kyber_ofdm_session_v20_oqs.json'")], [('0', 'complex', 48)], [('0', 'complex',
+      48)], '', ['n_subcarriers', 'session_json'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1264, 928.0]
+    rotation: 180
+    state: enabled
+- name: epy_oqs_v18_scrambler
+  id: epy_block
+  parameters:
+    _source_code: "import json\nimport os\nimport numpy as np\nfrom gnuradio import\
+      \ gr\n\nclass blk(gr.sync_block):\n    def __init__(self, n_subcarriers=48,\
+      \ session_json='kyber_ofdm_session_v20_oqs.json'):\n        self.n_subcarriers\
+      \ = int(n_subcarriers)\n        self.session_json = str(session_json)\n    \
+      \    self.perm = np.arange(self.n_subcarriers, dtype=np.int32)\n        self._load_session()\n\
+      \        gr.sync_block.__init__(\n            self,\n            name='oqs_v18_scrambler',\n\
+      \            in_sig=[(np.complex64, self.n_subcarriers)],\n            out_sig=[(np.complex64,\
+      \ self.n_subcarriers)],\n        )\n\n    def _load_session(self):\n       \
+      \ if not os.path.exists(self.session_json):\n            return\n        with\
+      \ open(self.session_json, 'r', encoding='utf-8') as f:\n            data = json.load(f)\n\
+      \        if data.get('kem_mode') != 'liboqs':\n            raise RuntimeError('session_json\
+      \ bukan hasil OQS nyata')\n        perm = data.get('perm')\n        if perm\
+      \ is None:\n            return\n        perm = np.array(perm, dtype=np.int32)\n\
+      \        if len(perm) != self.n_subcarriers:\n            raise RuntimeError('perm\
+      \ length mismatch: expected %d got %d' % (self.n_subcarriers, len(perm)))\n\
+      \        self.perm = perm\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0]\n        y = output_items[0]\n        y[:] = x[:,\
+      \ self.perm]\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    n_subcarriers: n_subcarriers
+    session_json: session_json
+  states:
+    _io_cache: ('oqs_v18_scrambler', 'blk', [('n_subcarriers', '48'), ('session_json',
+      "'kyber_ofdm_session_v20_oqs.json'")], [('0', 'complex', 48)], [('0', 'complex',
+      48)], '', ['n_subcarriers', 'session_json'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1064, 320.0]
+    rotation: 0
+    state: enabled
+- name: epy_pad48_v19
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\nclass blk(gr.sync_block):\n\
+      \    def __init__(self,polar_n=32,tx_bits=48):\n        self.polar_n=int(polar_n);\
+      \ self.tx_bits=int(tx_bits)\n        gr.sync_block.__init__(self,name='pad48_v19',in_sig=[(np.uint8,self.polar_n)],out_sig=[(np.uint8,self.tx_bits)])\n\
+      \    def work(self,input_items,output_items):\n        x=input_items[0].astype(np.uint8)&1;\
+      \ y=output_items[0]\n        y[:]=0; y[:,:self.polar_n]=x\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    polar_n: polar_n
+    tx_bits: tx_bits
+  states:
+    _io_cache: ('pad48_v19', 'blk', [('polar_n', '32'), ('tx_bits', '48')], [('0',
+      'byte', 32)], [('0', 'byte', 48)], '', ['polar_n', 'tx_bits'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [872, 320.0]
+    rotation: 0
+    state: enabled
+- name: epy_payload_activity_orig_v19_9
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, n_bits=16):\n        self.n_bits = int(n_bits)\n   \
+      \     gr.sync_block.__init__(self, name='payload_activity_v19_9', in_sig=[(np.uint8,\
+      \ self.n_bits)], out_sig=[np.float32])\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0].astype(np.uint8) & 1\n        y = output_items[0]\n\
+      \        n = min(len(x), len(y))\n        for i in range(n):\n            row\
+      \ = x[i]\n            # Combine density and transition rate to keep the monitor\
+      \ visually alive\n            density = float(np.mean(row))\n            if\
+      \ len(row) > 1:\n                trans = float(np.mean(np.abs(np.diff(row.astype(np.float32)))))\n\
+      \            else:\n                trans = 0.0\n            y[i] = (2.0 * density\
+      \ - 1.0) + 0.5 * trans\n        return n\n"
+    affinity: ''
+    alias: ''
+    comment: frame activity monitor
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    n_bits: payload_len
+  states:
+    _io_cache: ('payload_activity_v19_9', 'blk', [('n_bits', '16')], [('0', 'byte',
+      16)], [('0', 'float', 1)], '', ['n_bits'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [560, 464.0]
+    rotation: 0
+    state: enabled
+- name: epy_payload_activity_rec_v19_9
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, n_bits=16):\n        self.n_bits = int(n_bits)\n   \
+      \     gr.sync_block.__init__(self, name='payload_activity_v19_9', in_sig=[(np.uint8,\
+      \ self.n_bits)], out_sig=[np.float32])\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0].astype(np.uint8) & 1\n        y = output_items[0]\n\
+      \        n = min(len(x), len(y))\n        for i in range(n):\n            row\
+      \ = x[i]\n            # Combine density and transition rate to keep the monitor\
+      \ visually alive\n            density = float(np.mean(row))\n            if\
+      \ len(row) > 1:\n                trans = float(np.mean(np.abs(np.diff(row.astype(np.float32)))))\n\
+      \            else:\n                trans = 0.0\n            y[i] = (2.0 * density\
+      \ - 1.0) + 0.5 * trans\n        return n\n"
+    affinity: ''
+    alias: ''
+    comment: frame activity monitor
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    n_bits: payload_len
+  states:
+    _io_cache: ('payload_activity_v19_9', 'blk', [('n_bits', '16')], [('0', 'byte',
+      16)], [('0', 'float', 1)], '', ['n_bits'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [632, 712.0]
+    rotation: 180
+    state: enabled
+- name: epy_polar_decode_v19
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\ndef polar_transform(u):\n\
+      \    x=u.copy().astype(np.uint8)\n    N=len(x); stage=1\n    while stage<N:\n\
+      \        step=stage*2\n        for i in range(0,N,step):\n            for j\
+      \ in range(stage):\n                x[i+j] ^= x[i+j+stage]\n        stage*=2\n\
+      \    return x\n\nclass blk(gr.sync_block):\n    def __init__(self,info_len=24,polar_n=32):\n\
+      \        self.info_len=int(info_len); self.polar_n=int(polar_n)\n        self.info_idx=np.arange(self.polar_n-self.info_len,self.polar_n,dtype=np.int32)\n\
+      \        gr.sync_block.__init__(self,name='polar_decode_v19',in_sig=[(np.uint8,self.polar_n)],out_sig=[(np.uint8,self.info_len)])\n\
+      \    def work(self,input_items,output_items):\n        x=input_items[0].astype(np.uint8)&1;\
+      \ y=output_items[0]\n        for i,row in enumerate(x):\n            uhat=polar_transform(row)\n\
+      \            y[i,:]=uhat[self.info_idx]\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    info_len: (payload_len+crc_len)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    polar_n: polar_n
+  states:
+    _io_cache: ('polar_decode_v19', 'blk', [('info_len', '24'), ('polar_n', '32')],
+      [('0', 'byte', 32)], [('0', 'byte', 24)], '', ['info_len', 'polar_n'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [904, 864.0]
+    rotation: 180
+    state: enabled
+- name: epy_polar_encode_v19
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\ndef polar_transform(u):\n\
+      \    x=u.copy().astype(np.uint8)\n    N=len(x); stage=1\n    while stage<N:\n\
+      \        step=stage*2\n        for i in range(0,N,step):\n            for j\
+      \ in range(stage):\n                x[i+j] ^= x[i+j+stage]\n        stage*=2\n\
+      \    return x\n\nclass blk(gr.sync_block):\n    def __init__(self,info_len=24,polar_n=32):\n\
+      \        self.info_len=int(info_len); self.polar_n=int(polar_n)\n        self.info_idx=np.arange(self.polar_n-self.info_len,self.polar_n,dtype=np.int32)\n\
+      \        gr.sync_block.__init__(self,name='polar_encode_v19',in_sig=[(np.uint8,self.info_len)],out_sig=[(np.uint8,self.polar_n)])\n\
+      \    def work(self,input_items,output_items):\n        x=input_items[0].astype(np.uint8)\
+      \ & 1; y=output_items[0]\n        for i,row in enumerate(x):\n            u=np.zeros(self.polar_n,dtype=np.uint8)\n\
+      \            u[self.info_idx]=row\n            y[i,:]=polar_transform(u)\n \
+      \       return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    info_len: (payload_len+crc_len)
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    polar_n: polar_n
+  states:
+    _io_cache: ('polar_encode_v19', 'blk', [('info_len', '24'), ('polar_n', '32')],
+      [('0', 'byte', 24)], [('0', 'byte', 32)], '', ['info_len', 'polar_n'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [744, 384.0]
+    rotation: 0
+    state: enabled
+- name: epy_remove_cp_v18
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\n\nclass blk(gr.sync_block):\n\
+      \    def __init__(self, fft_len=64, cp_len=16):\n        self.fft_len = int(fft_len)\n\
+      \        self.cp_len = int(cp_len)\n        self.in_len = self.fft_len + self.cp_len\n\
+      \        gr.sync_block.__init__(\n            self,\n            name='remove_cp_v18',\n\
+      \            in_sig=[(np.complex64, self.in_len)],\n            out_sig=[(np.complex64,\
+      \ self.fft_len)],\n        )\n\n    def work(self, input_items, output_items):\n\
+      \        x = input_items[0]\n        y = output_items[0]\n        y[:] = x[:,\
+      \ self.cp_len:]\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    cp_len: cp_len
+    fft_len: fft_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    _io_cache: ('remove_cp_v18', 'blk', [('fft_len', '64'), ('cp_len', '16')], [('0',
+      'complex', 80)], [('0', 'complex', 64)], '', ['cp_len', 'fft_len'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1648, 840.0]
+    rotation: 180
+    state: enabled
+- name: epy_unpad48_v19
+  id: epy_block
+  parameters:
+    _source_code: "import numpy as np\nfrom gnuradio import gr\nclass blk(gr.sync_block):\n\
+      \    def __init__(self,polar_n=32,tx_bits=48):\n        self.polar_n=int(polar_n);\
+      \ self.tx_bits=int(tx_bits)\n        gr.sync_block.__init__(self,name='unpad48_v19',in_sig=[(np.uint8,self.tx_bits)],out_sig=[(np.uint8,self.polar_n)])\n\
+      \    def work(self,input_items,output_items):\n        x=input_items[0].astype(np.uint8)&1;\
+      \ y=output_items[0]\n        y[:]=x[:,:self.polar_n]\n        return len(y)\n"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    polar_n: polar_n
+    tx_bits: tx_bits
+  states:
+    _io_cache: ('unpad48_v19', 'blk', [('polar_n', '32'), ('tx_bits', '48')], [('0',
+      'byte', 48)], [('0', 'byte', 32)], '', ['polar_n', 'tx_bits'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1016, 936.0]
+    rotation: 180
+    state: enabled
+- name: qtgui_freq_sink_txrx
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    average: '0.1'
+    axislabels: 'True'
+    bw: waveform_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'False'
+    fc: '0'
+    fftsize: '1024'
+    freqhalf: 'True'
+    grid: 'True'
+    gui_hint: 0,1,1,1
+    label: Relative Gain
+    label1: TX waveform
+    label10: ''''''
+    label2: RX waveform
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: V19.5 OFDM Spectrum (TX vs RX)
+    nconnections: '2'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.05'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1600, 584.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_payload_crc
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 1,1,1,1
+    label1: Original payload activity
+    label10: Signal 10
+    label2: Recovered payload activity
+    label3: CRC status (1 = ok)
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: Payload Activity & CRC Health (Pure System)
+    nconnections: '3'
+    size: '128'
+    srate: '200'
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.02'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [608, 592.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_subcarriers
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 0,0,1,1
+    label1: Original (logical order)
+    label10: Signal 10
+    label2: Scrambled (physical order)
+    label3: Restored (logical order)
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: V19.5 Subcarriers (Original -> Scrambled -> Restored)
+    nconnections: '3'
+    size: '128'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.02'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1288, 608.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_waveform
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 1,0,1,1
+    label1: TX waveform
+    label10: Signal 10
+    label2: RX waveform
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: V19.5 OFDM Time-Domain Waveform (TX vs RX)
+    nconnections: '2'
+    size: '128'
+    srate: waveform_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.02'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1608, 424.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [blocks_complex_to_real_original, '0', qtgui_time_sink_subcarriers, '0']
+- [blocks_complex_to_real_restored, '0', qtgui_time_sink_subcarriers, '2']
+- [blocks_complex_to_real_scrambled, '0', qtgui_time_sink_subcarriers, '1']
+- [blocks_file_source_payload, '0', blocks_throttle_payload_bytes, '0']
+- [blocks_stream_to_vector_payload, '0', epy_crc8_append_v19, '0']
+- [blocks_stream_to_vector_payload, '0', epy_payload_activity_orig_v19_9, '0']
+- [blocks_stream_to_vector_rxwave, '0', epy_remove_cp_v18, '0']
+- [blocks_throttle_payload_bytes, '0', epy_bytes_to_bits_v21, '0']
+- [blocks_vector_to_stream_original, '0', blocks_complex_to_real_original, '0']
+- [blocks_vector_to_stream_payload_rx, '0', epy_bits_to_bytes_v21, '0']
+- [blocks_vector_to_stream_restored, '0', blocks_complex_to_real_restored, '0']
+- [blocks_vector_to_stream_scrambled, '0', blocks_complex_to_real_scrambled, '0']
+- [blocks_vector_to_stream_txwave, '0', channels_channel_model_0, '0']
+- [blocks_vector_to_stream_txwave, '0', qtgui_freq_sink_txrx, '0']
+- [blocks_vector_to_stream_txwave, '0', qtgui_time_sink_waveform, '0']
+- [channels_channel_model_0, '0', blocks_stream_to_vector_rxwave, '0']
+- [channels_channel_model_0, '0', qtgui_freq_sink_txrx, '1']
+- [channels_channel_model_0, '0', qtgui_time_sink_waveform, '1']
+- [epy_add_cp_v18, '0', blocks_vector_to_stream_txwave, '0']
+- [epy_bits_to_bpsk_v19, '0', blocks_vector_to_stream_original, '0']
+- [epy_bits_to_bpsk_v19, '0', epy_oqs_v18_scrambler, '0']
+- [epy_bits_to_bytes_v21, '0', blocks_file_sink_payload_rx, '0']
+- [epy_bpsk_hard_bits_v19, '0', epy_unpad48_v19, '0']
+- [epy_bytes_to_bits_v21, '0', blocks_stream_to_vector_payload, '0']
+- [epy_crc8_append_v19, '0', epy_polar_encode_v19, '0']
+- [epy_crc8_check_v19, '0', blocks_vector_to_stream_payload_rx, '0']
+- [epy_crc8_check_v19, '0', epy_payload_activity_rec_v19_9, '0']
+- [epy_crc8_check_v19, '1', qtgui_time_sink_payload_crc, '2']
+- [epy_fft64_v18, '0', epy_ofdm_data_extractor_v18, '0']
+- [epy_ifft64_v18, '0', epy_add_cp_v18, '0']
+- [epy_ofdm_carrier_allocator_v18, '0', epy_ifft64_v18, '0']
+- [epy_ofdm_data_extractor_v18, '0', epy_oqs_v18_descrambler, '0']
+- [epy_oqs_v18_descrambler, '0', blocks_vector_to_stream_restored, '0']
+- [epy_oqs_v18_descrambler, '0', epy_bpsk_hard_bits_v19, '0']
+- [epy_oqs_v18_scrambler, '0', blocks_vector_to_stream_scrambled, '0']
+- [epy_oqs_v18_scrambler, '0', epy_ofdm_carrier_allocator_v18, '0']
+- [epy_pad48_v19, '0', epy_bits_to_bpsk_v19, '0']
+- [epy_payload_activity_orig_v19_9, '0', qtgui_time_sink_payload_crc, '0']
+- [epy_payload_activity_rec_v19_9, '0', qtgui_time_sink_payload_crc, '1']
+- [epy_polar_decode_v19, '0', epy_crc8_check_v19, '0']
+- [epy_polar_encode_v19, '0', epy_pad48_v19, '0']
+- [epy_remove_cp_v18, '0', epy_fft64_v18, '0']
+- [epy_unpad48_v19, '0', epy_polar_decode_v19, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2
